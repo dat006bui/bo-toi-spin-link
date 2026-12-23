@@ -1,0 +1,37 @@
+name: Auto Update Coin Master Spin Links
+
+on:
+  schedule:
+    # Chạy tự động mỗi 30 phút để cập nhật link liên tục cho toàn bộ người dùng
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Scrape latest spin links
+        run: node scripts/scrape_links.mjs
+
+      - name: Commit & push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add feed/links.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-update daily spin links"
+            git push
+          else
+            echo "No new links to update."
+          fi
