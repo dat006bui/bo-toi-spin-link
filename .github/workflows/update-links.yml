@@ -2,8 +2,8 @@ name: Auto Update Coin Master Spin Links
 
 on:
   schedule:
-    # Chạy tự động mỗi 30 phút để cập nhật link liên tục cho toàn bộ người dùng
-    - cron: '*/30 * * * *'
+    # Chạy tự động mỗi 15 phút để cập nhật link sớm nhất cho toàn bộ người dùng
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
