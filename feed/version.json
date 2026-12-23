@@ -1,8 +1,8 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1.0",
-  "apkUrl": "https://github.com/dat006bui/bo-toi-spin-link/releases/download/v1.1.0/BoToi-v1.1.0.apk",
-  "ipaUrl": "https://github.com/dat006bui/bo-toi-spin-link/releases/download/v1.1.0/BoToi-v1.1.0.ipa",
-  "changelog": "- Đổi tên ứng dụng sang Bố tới\n- Chuyển thẳng vào game Coin Master khi bấm Nhận ngay\n- Hỗ trợ tự động kiểm tra & cập nhật ngay trong app",
+  "versionCode": 3,
+  "versionName": "1.2.0",
+  "apkUrl": "https://github.com/dat006bui/bo-toi-spin-link/releases/download/v1.2.0/BoToi-v1.2.0.apk",
+  "ipaUrl": "https://github.com/dat006bui/bo-toi-spin-link/releases/download/v1.2.0/BoToi-v1.2.0.ipa",
+  "changelog": "- Gộp nhiều nguồn link (SimpleGameGuide + PocketGamer) lấy đủ link 150–300 Spins & quà ngẫu nhiên\n- Thêm nút 🎲 Nhận quà ngẫu nhiên 1 chạm mở thẳng Coin Master\n- Thêm bộ lọc 🔥 Nhiều Spin và 🎁 Quà ngẫu nhiên",
   "forceUpdate": false
 }
