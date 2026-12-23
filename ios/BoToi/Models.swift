@@ -1,8 +1,8 @@
 import Foundation
 
 enum IOSAppConfig {
-    static let currentVersionCode = 2
-    static let currentVersionName = "1.1.0"
+    static let currentVersionCode = 3
+    static let currentVersionName = "1.2.0"
 
     static let remoteLinksFeedURL =
         "https://raw.githubusercontent.com/dat006bui/bo-toi-spin-link/main/feed/links.json"
@@ -20,6 +20,12 @@ enum IOSAppConfig {
     }
 }
 
+enum LinkCategory: String, Codable {
+    case hotSpin = "HOT_SPIN"
+    case randomGift = "RANDOM_GIFT"
+    case spin = "SPIN"
+}
+
 struct SpinLink: Identifiable, Codable, Equatable {
     var id: String { url }
     let title: String
@@ -27,6 +33,8 @@ struct SpinLink: Identifiable, Codable, Equatable {
     let dateLabel: String
     let isToday: Bool
     let source: String
+    let category: LinkCategory
+    let spinCount: Int
 }
 
 struct RemoteFeedResponse: Codable {
@@ -38,6 +46,8 @@ struct RemoteFeedItem: Codable {
     let title: String
     let url: String
     let date: String?
+    let category: String?
+    let spinCount: Int?
     let source: String?
 }
 
