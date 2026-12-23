@@ -1,0 +1,8 @@
+{
+  "versionCode": 2,
+  "versionName": "1.1.0",
+  "apkUrl": "https://github.com/dat006bui/bo-toi-spin-link/releases/download/v1.1.0/BoToi-v1.1.0.apk",
+  "ipaUrl": "https://github.com/dat006bui/bo-toi-spin-link/releases/download/v1.1.0/BoToi-v1.1.0.ipa",
+  "changelog": "- Đổi tên ứng dụng sang Bố tới\n- Chuyển thẳng vào game Coin Master khi bấm Nhận ngay\n- Hỗ trợ tự động kiểm tra & cập nhật ngay trong app",
+  "forceUpdate": false
+}
