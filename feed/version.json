@@ -1,8 +1,8 @@
 {
-  "versionCode": 3,
-  "versionName": "1.2.0",
-  "apkUrl": "https://github.com/dat006bui/bo-toi-spin-link/releases/download/v1.2.0/BoToi-v1.2.0.apk",
-  "ipaUrl": "https://github.com/dat006bui/bo-toi-spin-link/releases/download/v1.2.0/BoToi-v1.2.0.ipa",
-  "changelog": "- Gộp nhiều nguồn link (SimpleGameGuide + PocketGamer) lấy đủ link 150–300 Spins & quà ngẫu nhiên\n- Thêm nút 🎲 Nhận quà ngẫu nhiên 1 chạm mở thẳng Coin Master\n- Thêm bộ lọc 🔥 Nhiều Spin và 🎁 Quà ngẫu nhiên",
+  "versionCode": 4,
+  "versionName": "1.3.0",
+  "apkUrl": "https://github.com/dat006bui/bo-toi-spin-link/releases/download/v1.3.0/BoToi-v1.3.0.apk",
+  "ipaUrl": "https://github.com/dat006bui/bo-toi-spin-link/releases/download/v1.3.0/BoToi-v1.3.0.ipa",
+  "changelog": "- Tách riêng từng link Quà ngẫu nhiên thành từng thẻ riêng như mục Nhận Spin\n- Sắp xếp tất cả link theo thứ tự mới nhất ở trên cùng rồi cũ dần\n- Gọn giao diện với 5 bộ lọc: Tất cả · ⚡ Nhận Spin · 🎁 Quà ngẫu nhiên · Chưa nhận · Đã nhận",
   "forceUpdate": false
 }
