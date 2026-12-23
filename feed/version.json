@@ -2,7 +2,7 @@
   "versionCode": 5,
   "versionName": "2.0.0",
   "apkUrl": "https://github.com/dat006bui/bo-toi-spin-link/releases/download/v2.0.0/BoToi-v2.0.0.apk",
-  "ipaUrl": "https://github.com/dat006bui/bo-toi-spin-link/releases/download/v1.3.0/BoToi-v1.3.0.ipa",
-  "changelog": "- Bản nền v2.0.0 (React Native + OTA): từ bản này trở đi mọi lần sửa giao diện / thêm tính năng đều tự cập nhật nóng ngay trong app, KHÔNG cần tải hay cài lại APK nữa!",
+  "ipaUrl": "https://github.com/dat006bui/bo-toi-spin-link/releases/download/v2.0.0/BoToi-v2.0.0.ipa",
+  "changelog": "- Bản nền v2.0.0 (React Native + OTA) cho cả Android & iPhone: từ bản này trở đi mọi lần sửa giao diện / thêm tính năng đều tự cập nhật nóng ngay trong app, KHÔNG cần tải hay cài lại APK/IPA nữa!",
   "forceUpdate": false
 }
