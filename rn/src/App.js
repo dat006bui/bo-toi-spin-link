@@ -51,6 +51,34 @@ function formatTimestamp(ms, fromCache) {
   return `Cập nhật lúc ${t}${fromCache ? ' (ngoại tuyến)' : ''}`;
 }
 
+function getRewardDetails(item) {
+  const title = String(item.title || '');
+  const lowerTitle = title.toLowerCase();
+  const url = String(item.url || '').toLowerCase();
+  const spins = Number(item.spinCount || 0) || (Number((title.match(/(\d+)\s*spins?/i) || [])[1]) || 0);
+  const coinMatch = title.match(/([\d.,]+\s*[mkb]?\s*(?:coins?|xu))/i);
+
+  const items = [];
+  if (spins > 0) items.push(`${spins} lượt quay`);
+  if (coinMatch) items.push(coinMatch[1].replace(/coins?/i, 'Xu').trim());
+  if (item.category === 'RANDOM_GIFT' || lowerTitle.includes('quà') || lowerTitle.includes('gift')) {
+    items.push('Quà thưởng theo cấp làng');
+  }
+  const contentsText = items.length > 0 ? items.join(' + ') : 'Quà Spin / Xu miễn phí';
+
+  let channel = 'Coin Master';
+  if (url.includes('pe_fcb')) channel = 'Facebook';
+  else if (url.includes('pe_wats')) channel = 'WhatsApp';
+  else if (url.includes('pe_chatb')) channel = 'Messenger';
+  else if (url.includes('pe_email')) channel = 'Email quà tặng';
+  else if (url.includes('pe_help')) channel = 'Sự kiện / Hỗ trợ';
+  else if (url.includes('pe_ins')) channel = 'Instagram';
+  else if (url.includes('pe_twi')) channel = 'X (Twitter)';
+  else if (url.includes('pe_rich')) channel = 'Sự kiện đặc biệt';
+
+  return `Có: ${contentsText} • ${channel}`;
+}
+
 export default function App() {
   const [links, setLinks] = useState([]);
   const [filter, setFilter] = useState('ALL');
@@ -273,6 +301,9 @@ export default function App() {
               </View>
             )}
           </View>
+          <Text style={styles.cardDetail} numberOfLines={2}>
+            {getRewardDetails(item)}
+          </Text>
           <Text style={styles.cardDate}>{item.dateLabel}</Text>
         </View>
 
@@ -506,7 +537,8 @@ const styles = StyleSheet.create({
   cardTitle: {color: COLORS.textPrimary, fontSize: 15, fontWeight: '700', flexShrink: 1},
   badge: {paddingHorizontal: 6, paddingVertical: 2, borderRadius: 5},
   badgeText: {fontSize: 10, fontWeight: '700'},
-  cardDate: {color: COLORS.textSecondary, fontSize: 12, marginTop: 3},
+  cardDetail: {color: '#C9D1D9', fontSize: 12, marginTop: 3, lineHeight: 16},
+  cardDate: {color: COLORS.textSecondary, fontSize: 11, marginTop: 3},
   actionBtn: {paddingHorizontal: 14, paddingVertical: 9, borderRadius: 10},
   actionBtnActive: {backgroundColor: COLORS.gold},
   actionBtnClaimed: {backgroundColor: COLORS.greenSoft},
