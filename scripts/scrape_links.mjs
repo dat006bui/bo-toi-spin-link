@@ -26,7 +26,7 @@ function classifyLink(title, url) {
   const lowerUrl = url.toLowerCase();
   const spins = extractSpinCount(title);
 
-  // Random / mystery / coin / special reward links
+  // Random / mystery / coin / special channel reward links
   if (
     lowerTitle.includes('coin') ||
     lowerTitle.includes('gift') ||
@@ -42,7 +42,6 @@ function classifyLink(title, url) {
     return { category: 'RANDOM_GIFT', spinCount: spins };
   }
 
-  // High-spin links (e.g. 150, 200, 300+ spins)
   if (spins >= 150) {
     return { category: 'HOT_SPIN', spinCount: spins };
   }
@@ -85,6 +84,8 @@ async function scrapeSimpleGameGuide(maxDays = 7) {
 
     let foundInDay = 0;
     let itemMatch;
+    // SimpleGameGuide lists newest item at the top of each day's box (e.g. 6., 5., 4., ..., 1.)
+    // Preserving this order guarantees strictly newest-first -> oldest-last!
     while ((itemMatch = itemRe.exec(boxChunk)) !== null) {
       const url = decodeHtml(itemMatch[1]);
       const title = decodeHtml(itemMatch[2]);
@@ -117,7 +118,6 @@ async function scrapePocketGamer(maxItems = 25) {
   ].slice(0, maxItems);
 
   const results = [];
-  // Resolve redirects in small batches of 5 so we get exact rewards.coinmaster.com URLs
   for (let i = 0; i < matches.length; i += 5) {
     const batch = matches.slice(i, i + 5);
     const resolved = await Promise.all(
@@ -186,24 +186,6 @@ if (merged.length === 0) {
   process.exit(1);
 }
 
-// Keep date order from SGG, and within the same date surface higher spin counts first
-const dateOrder = [];
-const byDate = new Map();
-for (const item of merged) {
-  if (!byDate.has(item.date)) {
-    dateOrder.push(item.date);
-    byDate.set(item.date, []);
-  }
-  byDate.get(item.date).push(item);
-}
-
-const sorted = [];
-for (const d of dateOrder) {
-  const list = byDate.get(d);
-  list.sort((a, b) => (b.spinCount || 0) - (a.spinCount || 0));
-  sorted.push(...list);
-}
-
 const outPath = 'feed/links.json';
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(
@@ -211,8 +193,8 @@ writeFileSync(
   JSON.stringify(
     {
       updatedAt: new Date().toISOString(),
-      count: sorted.length,
-      links: sorted,
+      count: merged.length,
+      links: merged,
     },
     null,
     2
@@ -220,6 +202,6 @@ writeFileSync(
   'utf8'
 );
 
-const hotCount = sorted.filter(x => x.category === 'HOT_SPIN').length;
-const giftCount = sorted.filter(x => x.category === 'RANDOM_GIFT').length;
-console.log(`Updated ${outPath}: ${sorted.length} total (${hotCount} HOT_SPIN, ${giftCount} RANDOM_GIFT).`);
+const spinCount = merged.filter(x => x.category !== 'RANDOM_GIFT').length;
+const giftCount = merged.filter(x => x.category === 'RANDOM_GIFT').length;
+console.log(`Updated ${outPath}: ${merged.length} total (${spinCount} SPIN, ${giftCount} RANDOM_GIFT) in newest-first order.`);
