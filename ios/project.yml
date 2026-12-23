@@ -2,23 +2,26 @@ name: BoToi
 options:
   bundleIdPrefix: com.spinlink
   deploymentTarget:
-    iOS: "16.0"
-  xcodeVersion: "15.0"
+    iOS: "14.0"
 
 targets:
   BoToi:
     type: application
     platform: iOS
-    deploymentTarget: "16.0"
+    deploymentTarget: "14.0"
     sources:
       - path: BoToi
+        excludes:
+          - "**/*.swift"
+    resources:
+      - path: BoToi/main.jsbundle
+        optional: true
     settings:
       base:
         PRODUCT_NAME: BoToi
         PRODUCT_BUNDLE_IDENTIFIER: com.spinlink.botoi
-        MARKETING_VERSION: "1.3.0"
-        CURRENT_PROJECT_VERSION: "4"
-        SWIFT_VERSION: "5.9"
+        MARKETING_VERSION: "2.0.0"
+        CURRENT_PROJECT_VERSION: "5"
         INFOPLIST_FILE: BoToi/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1,2"
@@ -26,3 +29,4 @@ targets:
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGNING_REQUIRED: NO
         CODE_SIGN_IDENTITY: ""
+        CLANG_CXX_LANGUAGE_STANDARD: "c++20"
