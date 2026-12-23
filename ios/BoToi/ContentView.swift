@@ -3,6 +3,8 @@ import SwiftUI
 enum LinkFilter: String, CaseIterable {
     case all = "Tất cả"
     case unclaimed = "Chưa nhận"
+    case hotSpin = "🔥 Nhiều Spin"
+    case randomGift = "🎁 Quà ngẫu nhiên"
     case claimed = "Đã nhận"
 }
 
@@ -12,9 +14,11 @@ struct ContentView: View {
 
     private let bgPrimary = Color(red: 13/255, green: 17/255, blue: 23/255)
     private let bgSurface = Color(red: 22/255, green: 27/255, blue: 34/255)
+    private let bgElevated = Color(red: 31/255, green: 38/255, blue: 49/255)
     private let borderSubtle = Color(red: 43/255, green: 51/255, blue: 64/255)
     private let goldPrimary = Color(red: 245/255, green: 184/255, blue: 46/255)
     private let greenClaimed = Color(red: 46/255, green: 160/255, blue: 67/255)
+    private let purpleGift = Color(red: 192/255, green: 132/255, blue: 252/255)
 
     private var unclaimedCount: Int {
         service.links.filter { !service.claimedURLs.contains($0.url) }.count
@@ -30,6 +34,10 @@ struct ContentView: View {
             return service.links
         case .unclaimed:
             return service.links.filter { !service.claimedURLs.contains($0.url) }
+        case .hotSpin:
+            return service.links.filter { $0.category == .hotSpin }
+        case .randomGift:
+            return service.links.filter { $0.category == .randomGift }
         case .claimed:
             return service.links.filter { service.claimedURLs.contains($0.url) }
         }
@@ -42,7 +50,8 @@ struct ContentView: View {
             VStack(spacing: 0) {
                 headerView
                 statsRow
-                filterPicker
+                randomClaimButton
+                filterBar
 
                 if let err = service.errorMessage, service.links.isEmpty {
                     emptyStateView(message: err, showRetry: true)
@@ -146,7 +155,7 @@ struct ContentView: View {
             statBox(title: "Đã nhận", value: "\(claimedCount)", color: greenClaimed)
         }
         .padding(.horizontal, 16)
-        .padding(.bottom, 12)
+        .padding(.bottom, 10)
     }
 
     private func statBox(title: String, value: String, color: Color) -> some View {
@@ -166,15 +175,52 @@ struct ContentView: View {
         .cornerRadius(14)
     }
 
-    private var filterPicker: some View {
-        Picker("Lọc", selection: $selectedFilter) {
-            ForEach(LinkFilter.allCases, id: \.self) { mode in
-                Text(mode.rawValue).tag(mode)
+    private var randomClaimButton: some View {
+        Button {
+            let pool = service.links.filter { !service.claimedURLs.contains($0.url) }
+            let special = pool.filter { $0.category == .randomGift || $0.category == .hotSpin }
+            if let chosen = (special.isEmpty ? pool : special).randomElement() {
+                service.openReward(chosen)
             }
+        } label: {
+            Text("🎲 Nhận quà ngẫu nhiên")
+                .font(.system(size: 13, weight: .bold))
+                .foregroundColor(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 11)
+                .background(bgElevated)
+                .overlay(RoundedRectangle(cornerRadius: 12).stroke(goldPrimary, lineWidth: 1))
+                .cornerRadius(12)
         }
-        .pickerStyle(.segmented)
         .padding(.horizontal, 16)
-        .padding(.bottom, 8)
+        .padding(.bottom, 10)
+    }
+
+    private var filterBar: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(LinkFilter.allCases, id: \.self) { mode in
+                    let isSelected = selectedFilter == mode
+                    Button {
+                        selectedFilter = mode
+                    } label: {
+                        Text(mode.rawValue)
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundColor(isSelected ? .black : .white)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 7)
+                            .background(isSelected ? goldPrimary : bgElevated)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 10)
+                                    .stroke(isSelected ? goldPrimary : borderSubtle, lineWidth: 1)
+                            )
+                            .cornerRadius(10)
+                    }
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 8)
+        }
     }
 
     private func linkCard(item: SpinLink, isClaimed: Bool) -> some View {
@@ -194,14 +240,14 @@ struct ContentView: View {
                         .font(.system(size: 15, weight: .bold))
                         .foregroundColor(.white)
                         .lineLimit(1)
-                    if item.isToday && !isClaimed {
-                        Text("MỚI")
-                            .font(.system(size: 10, weight: .bold))
-                            .foregroundColor(.orange)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Color.orange.opacity(0.2))
-                            .cornerRadius(5)
+                    if !isClaimed {
+                        if item.category == .randomGift {
+                            badgePill(text: "🎁 QUÀ", color: purpleGift)
+                        } else if item.category == .hotSpin && item.spinCount >= 200 {
+                            badgePill(text: "🔥 SIÊU SPIN", color: .orange)
+                        } else if item.isToday {
+                            badgePill(text: "MỚI", color: .orange)
+                        }
                     }
                 }
                 Text(item.dateLabel)
@@ -243,6 +289,16 @@ struct ContentView: View {
                 }
             }
         }
+    }
+
+    private func badgePill(text: String, color: Color) -> some View {
+        Text(text)
+            .font(.system(size: 10, weight: .bold))
+            .foregroundColor(color)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 2)
+            .background(color.opacity(0.2))
+            .cornerRadius(5)
     }
 
     private func emptyStateView(message: String, showRetry: Bool) -> some View {
