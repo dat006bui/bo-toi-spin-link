@@ -60,6 +60,39 @@ function getDedupeKey(url) {
   return url.trim().toLowerCase();
 }
 
+function formatDetailedTitle(rawTitle, url, category, spins) {
+  const lower = rawTitle.toLowerCase();
+  const coinMatch = rawTitle.match(/([\d.,]+\s*[mkb]?\s*coins?)/i);
+  const parts = [];
+  if (spins > 0) parts.push(`${spins} Spins`);
+  if (coinMatch) parts.push(coinMatch[1].replace(/coins?/i, 'Xu').trim());
+
+  if (parts.length === 0) {
+    if (lower.includes('gift') || lower.includes('random') || lower.includes('mystery')) {
+      return 'Quà ngẫu nhiên (Spin / Xu)';
+    }
+    return rawTitle.trim() || 'Quà Spin miễn phí';
+  }
+  const base = parts.join(' + ');
+  if (category === 'RANDOM_GIFT' && !coinMatch) {
+    return `${base} (Quà đặc biệt)`;
+  }
+  return `${base} miễn phí`;
+}
+
+function detectChannelLabel(url) {
+  const u = url.toLowerCase();
+  if (u.includes('pe_fcb')) return 'Facebook chính thức';
+  if (u.includes('pe_wats')) return 'WhatsApp chính thức';
+  if (u.includes('pe_chatb')) return 'Messenger Chatbot';
+  if (u.includes('pe_email')) return 'Email quà tặng';
+  if (u.includes('pe_help')) return 'Hỗ trợ / Sự kiện';
+  if (u.includes('pe_ins')) return 'Instagram chính thức';
+  if (u.includes('pe_twi')) return 'X (Twitter) chính thức';
+  if (u.includes('pe_rich')) return 'Sự kiện đặc biệt';
+  return 'Coin Master chính thức';
+}
+
 async function scrapeSimpleGameGuide(maxDays = 7) {
   const res = await fetch('https://simplegameguide.com/coin-master-free-spins/', {
     headers: HEADERS,
@@ -88,10 +121,12 @@ async function scrapeSimpleGameGuide(maxDays = 7) {
     // Preserving this order guarantees strictly newest-first -> oldest-last!
     while ((itemMatch = itemRe.exec(boxChunk)) !== null) {
       const url = decodeHtml(itemMatch[1]);
-      const title = decodeHtml(itemMatch[2]);
-      const { category, spinCount } = classifyLink(title, url);
+      const rawTitle = decodeHtml(itemMatch[2]);
+      const { category, spinCount } = classifyLink(rawTitle, url);
+      const title = formatDetailedTitle(rawTitle, url, category, spinCount);
       results.push({
         title,
+        detail: `Kênh: ${detectChannelLabel(url)}`,
         url,
         date: rawDate,
         category,
@@ -133,7 +168,8 @@ async function scrapePocketGamer(maxItems = 25) {
           const finalUrl = loc.startsWith('http') ? loc : giftUrl;
           const { category, spinCount } = classifyLink(title, finalUrl);
           return {
-            title,
+            title: formatDetailedTitle(title, finalUrl, category, spinCount),
+            detail: `Kênh: ${detectChannelLabel(finalUrl)}`,
             url: finalUrl,
             date: 'Gần đây',
             category,
