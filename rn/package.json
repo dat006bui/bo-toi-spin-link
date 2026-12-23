@@ -1,0 +1,16 @@
+{
+  "name": "botoi-rn",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "bundle:android": "npx react-native bundle --platform android --dev false --entry-file index.js --bundle-output ../app/src/main/assets/index.android.bundle"
+  },
+  "dependencies": {
+    "react": "18.2.0",
+    "react-native": "0.74.5"
+  },
+  "devDependencies": {
+    "@react-native/babel-preset": "^0.74.0",
+    "@react-native/metro-config": "^0.74.0"
+  }
+}
