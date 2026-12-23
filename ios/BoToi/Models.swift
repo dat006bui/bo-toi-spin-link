@@ -1,8 +1,8 @@
 import Foundation
 
 enum IOSAppConfig {
-    static let currentVersionCode = 3
-    static let currentVersionName = "1.2.0"
+    static let currentVersionCode = 4
+    static let currentVersionName = "1.3.0"
 
     static let remoteLinksFeedURL =
         "https://raw.githubusercontent.com/dat006bui/bo-toi-spin-link/main/feed/links.json"
