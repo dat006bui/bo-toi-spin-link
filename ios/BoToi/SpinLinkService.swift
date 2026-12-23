@@ -172,12 +172,17 @@ final class SpinLinkService: ObservableObject {
         let decoded = try JSONDecoder().decode(RemoteFeedResponse.self, from: data)
         return decoded.links.map { item in
             let (dateLabel, isToday) = Self.formatDateLabel(item.date ?? "")
+            let (classifiedCat, classifiedSpins) = Self.classifyLink(title: item.title, url: item.url)
+            let cat = item.category.flatMap { LinkCategory(rawValue: $0.uppercased()) } ?? classifiedCat
+            let spins = item.spinCount ?? classifiedSpins
             return SpinLink(
                 title: Self.formatRewardTitle(item.title),
                 url: item.url,
                 dateLabel: dateLabel,
                 isToday: isToday,
-                source: item.source ?? "Cloud Feed"
+                source: item.source ?? "Cloud Feed",
+                category: cat,
+                spinCount: spins
             )
         }
     }
@@ -239,13 +244,16 @@ final class SpinLinkService: ObservableObject {
                     let rawTitle = nsBox.substring(with: m.range(at: 2)).trimmingCharacters(in: .whitespacesAndNewlines)
                     if !seen.contains(linkURL) {
                         seen.insert(linkURL)
+                        let (cat, spins) = classifyLink(title: rawTitle, url: linkURL)
                         results.append(
                             SpinLink(
                                 title: formatRewardTitle(rawTitle),
                                 url: linkURL,
                                 dateLabel: dateLabel,
                                 isToday: isToday,
-                                source: "SimpleGameGuide"
+                                source: "SimpleGameGuide",
+                                category: cat,
+                                spinCount: spins
                             )
                         )
                         foundInDay += 1
@@ -256,6 +264,30 @@ final class SpinLinkService: ObservableObject {
             if foundInDay > 0 { dayCount += 1 }
         }
         return results
+    }
+
+    static func classifyLink(title: String, url: String) -> (LinkCategory, Int) {
+        let lowerTitle = title.lowercased()
+        let lowerURL = url.lowercased()
+        var spins = 0
+        if let regex = try? NSRegularExpression(pattern: "(\\d+)\\s*spins?", options: [.caseInsensitive]) {
+            let ns = title as NSString
+            if let m = regex.firstMatch(in: title, range: NSRange(location: 0, length: ns.length)),
+               m.numberOfRanges > 1 {
+                spins = Int(ns.substring(with: m.range(at: 1))) ?? 0
+            }
+        }
+        if lowerTitle.contains("coin") || lowerTitle.contains("gift") ||
+            lowerTitle.contains("random") || lowerTitle.contains("mystery") ||
+            lowerTitle.contains("bonus") || lowerTitle.contains("chest") ||
+            lowerTitle.contains("card") || lowerURL.contains("pe_email") ||
+            lowerURL.contains("pe_help") || lowerURL.contains("pe_rich") {
+            return (.randomGift, spins)
+        }
+        if spins >= 150 {
+            return (.hotSpin, spins)
+        }
+        return (.spin, spins)
     }
 
     static func formatRewardTitle(_ raw: String) -> String {
