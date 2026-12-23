@@ -2,9 +2,9 @@ import SwiftUI
 
 enum LinkFilter: String, CaseIterable {
     case all = "Tất cả"
-    case unclaimed = "Chưa nhận"
-    case hotSpin = "🔥 Nhiều Spin"
+    case spin = "⚡ Nhận Spin"
     case randomGift = "🎁 Quà ngẫu nhiên"
+    case unclaimed = "Chưa nhận"
     case claimed = "Đã nhận"
 }
 
@@ -32,12 +32,12 @@ struct ContentView: View {
         switch selectedFilter {
         case .all:
             return service.links
-        case .unclaimed:
-            return service.links.filter { !service.claimedURLs.contains($0.url) }
-        case .hotSpin:
-            return service.links.filter { $0.category == .hotSpin }
+        case .spin:
+            return service.links.filter { $0.category != .randomGift }
         case .randomGift:
             return service.links.filter { $0.category == .randomGift }
+        case .unclaimed:
+            return service.links.filter { !service.claimedURLs.contains($0.url) }
         case .claimed:
             return service.links.filter { service.claimedURLs.contains($0.url) }
         }
@@ -50,7 +50,6 @@ struct ContentView: View {
             VStack(spacing: 0) {
                 headerView
                 statsRow
-                randomClaimButton
                 filterBar
 
                 if let err = service.errorMessage, service.links.isEmpty {
@@ -173,27 +172,6 @@ struct ContentView: View {
         .background(bgSurface)
         .overlay(RoundedRectangle(cornerRadius: 14).stroke(borderSubtle, lineWidth: 1))
         .cornerRadius(14)
-    }
-
-    private var randomClaimButton: some View {
-        Button {
-            let pool = service.links.filter { !service.claimedURLs.contains($0.url) }
-            let special = pool.filter { $0.category == .randomGift || $0.category == .hotSpin }
-            if let chosen = (special.isEmpty ? pool : special).randomElement() {
-                service.openReward(chosen)
-            }
-        } label: {
-            Text("🎲 Nhận quà ngẫu nhiên")
-                .font(.system(size: 13, weight: .bold))
-                .foregroundColor(.white)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 11)
-                .background(bgElevated)
-                .overlay(RoundedRectangle(cornerRadius: 12).stroke(goldPrimary, lineWidth: 1))
-                .cornerRadius(12)
-        }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 10)
     }
 
     private var filterBar: some View {
