@@ -17,6 +17,10 @@ import {
 
 const Native = NativeModules.BoToiNative;
 
+const CLOUD_FEED_URL = 'https://raw.githubusercontent.com/dat006bui/bo-toi-spin-link/main/feed/links.json';
+const DIRECT_SGG_URL = 'https://simplegameguide.com/coin-master-free-spins/';
+const STALE_MS = 15 * 60 * 1000;
+
 const COLORS = {
   bgPrimary: '#0D1117',
   bgSurface: '#161B22',
@@ -43,12 +47,131 @@ const FILTERS = [
   {key: 'CLAIMED', label: 'Đã nhận'},
 ];
 
-function formatTimestamp(ms, fromCache) {
+function formatTimestamp(ms, fromCache, isLiveDirect) {
   if (!ms || ms <= 0) return 'Tự động cập nhật liên tục';
   const d = new Date(ms);
   const pad = n => String(n).padStart(2, '0');
   const t = `${pad(d.getHours())}:${pad(d.getMinutes())} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
-  return `Cập nhật lúc ${t}${fromCache ? ' (ngoại tuyến)' : ''}`;
+  if (fromCache) return `Cập nhật lúc ${t} (ngoại tuyến)`;
+  return `Cập nhật lúc ${t}${isLiveDirect ? ' • Trực tiếp' : ''}`;
+}
+
+function decodeHtml(str) {
+  return String(str || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;/g, "'")
+    .trim();
+}
+
+function getDedupeKey(url) {
+  try {
+    const m = String(url).match(/[?&]c=([^&]+)/i);
+    if (m) return `c:${decodeURIComponent(m[1]).toLowerCase()}`;
+    const lt = String(url).match(/[?&]lt=([^&]+)/i);
+    if (lt) return `lt:${lt[1]}`;
+  } catch {}
+  return String(url || '').trim().toLowerCase();
+}
+
+function formatViDateLabel(rawDate) {
+  const cleaned = String(rawDate || '').replace(/:$/, '').trim();
+  if (!cleaned) return {dateLabel: 'Gần đây', isToday: false};
+  const parsed = new Date(cleaned);
+  if (Number.isNaN(parsed.getTime())) {
+    return {dateLabel: cleaned, isToday: false};
+  }
+  const pad = n => String(n).padStart(2, '0');
+  const dStr = `${pad(parsed.getDate())}/${pad(parsed.getMonth() + 1)}/${parsed.getFullYear()}`;
+  const now = new Date();
+  const sameDay =
+    now.getFullYear() === parsed.getFullYear() &&
+    now.getMonth() === parsed.getMonth() &&
+    now.getDate() === parsed.getDate();
+  const yest = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  const isYest =
+    yest.getFullYear() === parsed.getFullYear() &&
+    yest.getMonth() === parsed.getMonth() &&
+    yest.getDate() === parsed.getDate();
+  if (sameDay) return {dateLabel: `Hôm nay • ${dStr}`, isToday: true};
+  if (isYest) return {dateLabel: `Hôm qua • ${dStr}`, isToday: false};
+  return {dateLabel: dStr, isToday: false};
+}
+
+function classifyAndTitle(rawTitle, url) {
+  const lowerT = String(rawTitle || '').toLowerCase();
+  const lowerU = String(url || '').toLowerCase();
+  const spinM = String(rawTitle || '').match(/(\d+)\s*spins?/i);
+  const spinCount = spinM ? parseInt(spinM[1], 10) : 0;
+  const coinM = String(rawTitle || '').match(/([\d.,]+\s*[mkb]?\s*coins?)/i);
+
+  let category = 'SPIN';
+  if (
+    lowerT.includes('coin') ||
+    lowerT.includes('gift') ||
+    lowerT.includes('random') ||
+    lowerT.includes('mystery') ||
+    lowerT.includes('bonus') ||
+    lowerU.includes('pe_email') ||
+    lowerU.includes('pe_help') ||
+    lowerU.includes('pe_rich')
+  ) {
+    category = 'RANDOM_GIFT';
+  } else if (spinCount >= 150) {
+    category = 'HOT_SPIN';
+  }
+
+  const parts = [];
+  if (spinCount > 0) parts.push(`${spinCount} Spins`);
+  if (coinM) parts.push(coinM[1].replace(/coins?/i, 'Xu').trim());
+  let title = rawTitle || 'Quà Spin miễn phí';
+  if (parts.length > 0) {
+    const base = parts.join(' + ');
+    title = category === 'RANDOM_GIFT' && !coinM ? `${base} (Quà đặc biệt)` : `${base} miễn phí`;
+  }
+  return {title, category, spinCount};
+}
+
+function parseSggHtmlDirect(html, maxDays = 7) {
+  const parts = String(html || '').split('<div class="reward-box">');
+  const results = [];
+  let dayCount = 0;
+
+  for (let i = 1; i < parts.length && dayCount < maxDays; i++) {
+    const prev = parts[i - 1];
+    const dateMatches = [...prev.matchAll(/<strong>([^<]{4,40})<\/strong>/gi)];
+    const rawDate =
+      dateMatches.length > 0
+        ? decodeHtml(dateMatches[dateMatches.length - 1][1]).replace(/:$/, '').trim()
+        : 'Gần đây';
+    const {dateLabel, isToday} = formatViDateLabel(rawDate);
+
+    const boxChunk = parts[i].split(/<div class=['"]code-block|<div><strong>/i)[0];
+    const itemRe = /data-link="(https?:\/\/[^"]+)"[\s\S]*?<span>([^<]+)<\/span>/gi;
+    let found = 0;
+    let m;
+    while ((m = itemRe.exec(boxChunk)) !== null) {
+      const url = decodeHtml(m[1]);
+      const rawTitle = decodeHtml(m[2]);
+      const {title, category, spinCount} = classifyAndTitle(rawTitle, url);
+      results.push({
+        id: url,
+        title,
+        url,
+        dateLabel,
+        isToday,
+        source: 'SimpleGameGuide',
+        category,
+        spinCount,
+        isClaimed: false,
+      });
+      found++;
+    }
+    if (found > 0) dayCount++;
+  }
+  return results;
 }
 
 function getRewardDetails(item) {
@@ -105,11 +228,55 @@ export default function App() {
     setErrorMsg(null);
     setLoadingText('Đang cập nhật link mới nhất…');
     try {
+      // 1. Fetch native repository (Cloud Feed + preserves local claimed state)
       const res = await Native.fetchLatestLinksJson();
-      const parsed = JSON.parse(res.linksJson || '[]');
-      setLinks(parsed);
+      const baseList = JSON.parse(res.linksJson || '[]');
+      const claimedSet = new Set(baseList.filter(x => x.isClaimed).map(x => x.url));
+
+      // 2. Check if Cloud Feed on GitHub is older than 15 minutes -> also fetch directly from SimpleGameGuide
+      let finalLinks = baseList;
+      let usedDirect = false;
+      try {
+        const metaResp = await fetch(`${CLOUD_FEED_URL}?t=${Date.now()}`, {
+          headers: {'Cache-Control': 'no-cache'},
+        });
+        const metaJson = metaResp.ok ? await metaResp.json() : null;
+        const feedUpdatedMs = metaJson?.updatedAt ? Date.parse(metaJson.updatedAt) : 0;
+        const isStale = !feedUpdatedMs || Date.now() - feedUpdatedMs > STALE_MS;
+
+        if (isStale) {
+          const sggResp = await fetch(DIRECT_SGG_URL, {
+            headers: {
+              'User-Agent':
+                'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+            },
+          });
+          if (sggResp.ok) {
+            const sggHtml = await sggResp.text();
+            const directList = parseSggHtmlDirect(sggHtml, 7);
+            if (directList.length > 0) {
+              const merged = [];
+              const seen = new Set();
+              // Direct live links first (newest at top), then any extra Cloud Feed links
+              for (const item of [...directList, ...baseList]) {
+                const key = getDedupeKey(item.url);
+                if (!seen.has(key)) {
+                  seen.add(key);
+                  merged.push({...item, isClaimed: claimedSet.has(item.url) || Boolean(item.isClaimed)});
+                }
+              }
+              finalLinks = merged;
+              usedDirect = true;
+            }
+          }
+        }
+      } catch {
+        // Keep baseList from native repository silently
+      }
+
+      setLinks(finalLinks);
       lastFetchRef.current = Date.now();
-      setLoadingText(formatTimestamp(res.lastUpdatedMillis, res.fromCache));
+      setLoadingText(formatTimestamp(Date.now(), res.fromCache && !usedDirect, usedDirect));
     } catch (e) {
       if (links.length === 0) {
         setErrorMsg('Không thể tải link mới. Kiểm tra mạng và thử lại.');
