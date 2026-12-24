@@ -1,6 +1,6 @@
 {
-  "otaVersion": 2,
+  "otaVersion": 3,
   "minNativeVersionCode": 5,
   "bundleUrl": "https://raw.githubusercontent.com/dat006bui/bo-toi-spin-link/main/ota/main.jsbundle",
-  "changelog": "- Hiển thị chi tiết phần quà trong từng link (số lượt quay, Xu, quà theo cấp làng & kênh phát hành)\n- Tăng tốc độ quét link mới lên 15 phút/lần"
+  "changelog": "- Tự động quét trực tiếp từ nguồn web nếu Cloud Feed trên GitHub cũ quá 15 phút (không còn bị trễ lịch cron của GitHub)\n- Hiển thị trạng thái '• Trực tiếp' khi vừa quét link sống thành công"
 }
