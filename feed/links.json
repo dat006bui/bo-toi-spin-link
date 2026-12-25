@@ -1,7 +1,16 @@
 {
-  "updatedAt": "2026-12-25T15:12:59.838Z",
-  "count": 40,
+  "updatedAt": "2026-12-25T20:35:52.090Z",
+  "count": 41,
   "links": [
+    {
+      "title": "150 Spins (Quà đặc biệt)",
+      "detail": "Kênh: Email quà tặng",
+      "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_EMAILfcEXMy_20261224",
+      "date": "December 25, 2026",
+      "category": "RANDOM_GIFT",
+      "spinCount": 150,
+      "source": "SimpleGameGuide"
+    },
     {
       "title": "150 Spins miễn phí",
       "detail": "Kênh: WhatsApp chính thức",
