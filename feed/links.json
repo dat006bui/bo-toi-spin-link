@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T19:56:26.403Z",
-  "count": 40,
+  "updatedAt": "2026-12-27T23:31:28.042Z",
+  "count": 41,
   "links": [
     {
       "title": "150 Spins miễn phí",
@@ -361,6 +361,15 @@
       "category": "RANDOM_GIFT",
       "spinCount": 100,
       "source": "SimpleGameGuide"
+    },
+    {
+      "title": "25 Spins (Quà đặc biệt)",
+      "detail": "Kênh: Email quà tặng",
+      "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_EMAILvAoerU_20261226",
+      "date": "Gần đây",
+      "category": "RANDOM_GIFT",
+      "spinCount": 25,
+      "source": "PocketGamer"
     }
   ]
 }
