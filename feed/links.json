@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T02:58:56.973Z",
-  "count": 39,
+  "updatedAt": "2026-12-31T10:30:13.986Z",
+  "count": 45,
   "links": [
     {
       "title": "150 Spins miễn phí",
@@ -343,6 +343,60 @@
       "category": "RANDOM_GIFT",
       "spinCount": 150,
       "source": "SimpleGameGuide"
+    },
+    {
+      "title": "150 Spins (Quà đặc biệt)",
+      "detail": "Kênh: Email quà tặng",
+      "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_EMAILNhbXit_20261230",
+      "date": "Gần đây",
+      "category": "RANDOM_GIFT",
+      "spinCount": 150,
+      "source": "PocketGamer"
+    },
+    {
+      "title": "150 Spins miễn phí",
+      "detail": "Kênh: Facebook chính thức",
+      "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_FCBwnIcGI_20261231",
+      "date": "Gần đây",
+      "category": "HOT_SPIN",
+      "spinCount": 150,
+      "source": "PocketGamer"
+    },
+    {
+      "title": "150 Spins miễn phí",
+      "detail": "Kênh: Facebook chính thức",
+      "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_FCBxvMCvh_20261231",
+      "date": "Gần đây",
+      "category": "HOT_SPIN",
+      "spinCount": 150,
+      "source": "PocketGamer"
+    },
+    {
+      "title": "150 Spins miễn phí",
+      "detail": "Kênh: Messenger Chatbot",
+      "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_CHATBCpMsSa_20261231",
+      "date": "Gần đây",
+      "category": "HOT_SPIN",
+      "spinCount": 150,
+      "source": "PocketGamer"
+    },
+    {
+      "title": "150 Spins miễn phí",
+      "detail": "Kênh: WhatsApp chính thức",
+      "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_WATSLplJLN_20261231",
+      "date": "Gần đây",
+      "category": "HOT_SPIN",
+      "spinCount": 150,
+      "source": "PocketGamer"
+    },
+    {
+      "title": "150 Spins (Quà đặc biệt)",
+      "detail": "Kênh: Hỗ trợ / Sự kiện",
+      "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_HELPvaVMAR_20261231",
+      "date": "Gần đây",
+      "category": "RANDOM_GIFT",
+      "spinCount": 150,
+      "source": "PocketGamer"
     },
     {
       "title": "25 Spins (Quà đặc biệt)",
