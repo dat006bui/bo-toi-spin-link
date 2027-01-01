@@ -1,12 +1,21 @@
 {
-  "updatedAt": "2027-01-01T12:47:50.338Z",
-  "count": 40,
+  "updatedAt": "2027-01-01T20:40:49.616Z",
+  "count": 34,
   "links": [
     {
       "title": "150 Spins (Quà đặc biệt)",
       "detail": "Kênh: Email quà tặng",
+      "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_EMAILQlBrHm_20261231",
+      "date": "January 1, 2026",
+      "category": "RANDOM_GIFT",
+      "spinCount": 150,
+      "source": "SimpleGameGuide"
+    },
+    {
+      "title": "150 Spins (Quà đặc biệt)",
+      "detail": "Kênh: Email quà tặng",
       "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_EMAILNhbXit_20261230",
-      "date": "December 30, 2026",
+      "date": "December 31, 2026",
       "category": "RANDOM_GIFT",
       "spinCount": 150,
       "source": "SimpleGameGuide"
@@ -15,7 +24,7 @@
       "title": "150 Spins miễn phí",
       "detail": "Kênh: WhatsApp chính thức",
       "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_WATSLplJLN_20261231",
-      "date": "December 30, 2026",
+      "date": "December 31, 2026",
       "category": "HOT_SPIN",
       "spinCount": 150,
       "source": "SimpleGameGuide"
@@ -24,7 +33,7 @@
       "title": "150 Spins miễn phí",
       "detail": "Kênh: Messenger Chatbot",
       "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_CHATBCpMsSa_20261231",
-      "date": "December 30, 2026",
+      "date": "December 31, 2026",
       "category": "HOT_SPIN",
       "spinCount": 150,
       "source": "SimpleGameGuide"
@@ -33,7 +42,7 @@
       "title": "150 Spins miễn phí",
       "detail": "Kênh: Facebook chính thức",
       "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_FCBxvMCvh_20261231",
-      "date": "December 30, 2026",
+      "date": "December 31, 2026",
       "category": "HOT_SPIN",
       "spinCount": 150,
       "source": "SimpleGameGuide"
@@ -42,7 +51,7 @@
       "title": "150 Spins miễn phí",
       "detail": "Kênh: Facebook chính thức",
       "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_FCBwnIcGI_20261231",
-      "date": "December 30, 2026",
+      "date": "December 31, 2026",
       "category": "HOT_SPIN",
       "spinCount": 150,
       "source": "SimpleGameGuide"
@@ -51,7 +60,7 @@
       "title": "100 Spins (Quà đặc biệt)",
       "detail": "Kênh: Hỗ trợ / Sự kiện",
       "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_HELPvaVMAR_20261231",
-      "date": "December 30, 2026",
+      "date": "December 31, 2026",
       "category": "RANDOM_GIFT",
       "spinCount": 100,
       "source": "SimpleGameGuide"
@@ -289,69 +298,6 @@
       "category": "RANDOM_GIFT",
       "spinCount": 100,
       "source": "SimpleGameGuide"
-    },
-    {
-      "title": "150 Spins (Quà đặc biệt)",
-      "detail": "Kênh: Email quà tặng",
-      "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_EMAILfcEXMy_20261224",
-      "date": "December 25, 2026",
-      "category": "RANDOM_GIFT",
-      "spinCount": 150,
-      "source": "SimpleGameGuide"
-    },
-    {
-      "title": "150 Spins miễn phí",
-      "detail": "Kênh: WhatsApp chính thức",
-      "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_WATSvqUjPu_20261225",
-      "date": "December 25, 2026",
-      "category": "HOT_SPIN",
-      "spinCount": 150,
-      "source": "SimpleGameGuide"
-    },
-    {
-      "title": "150 Spins miễn phí",
-      "detail": "Kênh: Messenger Chatbot",
-      "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_CHATBBZbYdW_20261225",
-      "date": "December 25, 2026",
-      "category": "HOT_SPIN",
-      "spinCount": 150,
-      "source": "SimpleGameGuide"
-    },
-    {
-      "title": "150 Spins miễn phí",
-      "detail": "Kênh: Facebook chính thức",
-      "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_FCBrwnjbr_20261225",
-      "date": "December 25, 2026",
-      "category": "HOT_SPIN",
-      "spinCount": 150,
-      "source": "SimpleGameGuide"
-    },
-    {
-      "title": "150 Spins miễn phí",
-      "detail": "Kênh: Facebook chính thức",
-      "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_FCBcXnrOU_20261225",
-      "date": "December 25, 2026",
-      "category": "HOT_SPIN",
-      "spinCount": 150,
-      "source": "SimpleGameGuide"
-    },
-    {
-      "title": "100 Spins (Quà đặc biệt)",
-      "detail": "Kênh: Hỗ trợ / Sự kiện",
-      "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_HELPrBMeXl_20261225",
-      "date": "December 25, 2026",
-      "category": "RANDOM_GIFT",
-      "spinCount": 100,
-      "source": "SimpleGameGuide"
-    },
-    {
-      "title": "150 Spins (Quà đặc biệt)",
-      "detail": "Kênh: Email quà tặng",
-      "url": "https://rewards.coinmaster.com/rewards/rewards.html?c=pe_EMAILQlBrHm_20261231",
-      "date": "Gần đây",
-      "category": "RANDOM_GIFT",
-      "spinCount": 150,
-      "source": "PocketGamer"
     },
     {
       "title": "25 Spins (Quà đặc biệt)",
